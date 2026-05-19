@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecomedge Hub Solution | Web Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0A0F2C;
+            --accent-blue: #2563EB;
+            --accent-blue-hover: #1D4ED8;
+            --bg-pure: #FFFFFF;
+            --bg-alt: #F8FAFC;
+            --text-dark: #111827;
+            --text-light: #4B5563;
+            --border-color: #E2E8F0;
+            --accent-gold: #F59E0B;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --max-width: 1280px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-pure); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4 { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.02em; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        .section-padding { padding: 100px 0; }
+        @media (max-width: 768px) { .section-padding { padding: 60px 0; } }
+        .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 4%; }
+        
+        /* HEADER NAVIGATION */
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(10, 15, 44, 0.05); z-index: 1000; padding: 20px 0; transition: var(--transition); }
+        header.scrolled { padding: 12px 0; background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 30px rgba(10, 15, 44, 0.02); }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--primary-dark); letter-spacing: -0.03em; }
+        .logo span { color: var(--accent-blue); }
+        .nav-links-wrapper { display: flex; align-items: center; list-style: none; gap: 32px; }
+        .nav-link { font-size: 0.92rem; font-weight: 500; color: var(--text-light); cursor: pointer; padding: 8px 0; }
+        .nav-link:hover, .active-page { color: var(--accent-blue); }
+        .has-dropdown { position: relative; }
+        .dropdown-menu-node { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(15px); background-color: #FFFFFF; min-width: 260px; border-radius: 12px; border: 1px solid var(--border-color); padding: 12px; box-shadow: 0 20px 40px rgba(10, 15, 44, 0.08); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1100; list-style: none; }
+        .dropdown-item-link { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--text-dark); border-radius: 6px; }
+        .dropdown-item-link:hover { background-color: var(--bg-alt); color: var(--accent-blue); }
+        .has-dropdown:hover .dropdown-menu-node { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; font-size: 0.9rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: var(--transition); border: 1px solid transparent; }
+        .btn-blue { background-color: var(--accent-blue); color: #FFFFFF; }
+        .btn-blue:hover { background-color: var(--accent-blue-hover); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25); }
+        .hamburger { display: none; background: none; border: none; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background-color: var(--primary-dark); margin: 5px 0; transition: var(--transition); }
+        
+        /* REVEALS */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* MEDIUM HERO BANNER */
+        .medium-hero { background: linear-gradient(135deg, var(--primary-dark) 0%, #111A4D 100%); color: #FFFFFF; padding: 150px 0 80px 0; text-align: center; }
+        .breadcrumb-string { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+        .breadcrumb-string span { color: var(--accent-blue); }
+        .medium-hero h1 { color: #FFFFFF; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+        .medium-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto; }
+
+        /* OVERVIEW SECTION */
+        .overview-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+        .overview-img-box { height: 400px; border-radius: 16px; overflow: hidden; }
+        .overview-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .overview-text-box h2 { font-size: 2rem; margin-bottom: 20px; }
+        .overview-text-box p { color: var(--text-light); margin-bottom: 20px; }
+        .bullet-stack { list-style: none; margin-top: 25px; }
+        .bullet-stack li { font-size: 0.95rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .bullet-stack li::before { content: '✓'; color: var(--accent-blue); font-weight: 800; }
+
+        /* OFFERING BOXES GRID */
+        .offering-section { background-color: var(--bg-alt); }
+        .offering-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 50px; }
+        .offering-box { background-color: var(--bg-pure); border: 1px solid var(--border-color); padding: 35px; border-radius: 12px; transition: var(--transition); }
+        .offering-box:hover { border-color: var(--accent-blue); transform: translateY(-4px); }
+        .offering-box h3 { font-size: 1.15rem; margin-bottom: 12px; font-family: 'Inter', sans-serif; font-weight: 600; }
+        .offering-box p { font-size: 0.88rem; color: var(--text-light); margin-bottom: 20px; }
+        .enquire-link { font-size: 0.85rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; }
+
+        /* TRANSPARENT PRICING SYSTEM */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 50px; align-items: center; }
+        .pricing-card { background-color: var(--bg-pure); border: 1px solid var(--border-color); padding: 40px 35px; border-radius: 16px; text-align: center; transition: var(--transition); }
+        .pricing-card.popular-highlight { border: 2px solid var(--accent-blue); box-shadow: 0 20px 40px rgba(37,99,235,0.06); padding: 50px 35px; background-color: #FFFFFF; }
+        .pricing-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+        .price-tag { font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 25px; font-family: 'Sora', sans-serif; }
+        .pricing-card ul { list-style: none; text-align: left; margin-bottom: 35px; }
+        .pricing-card ul li { font-size: 0.9rem; color: var(--text-light); margin-bottom: 12px; border-bottom: 1px solid var(--bg-alt); padding-bottom: 8px; }
+        .pricing-card .btn { width: 100%; }
+
+        /* PROCESS INNER WORK */
+        .inner-process { background-color: var(--bg-alt); }
+        .inner-process-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
+
+        /* FOOTER MODULE */
+        footer { background-color: var(--primary-dark); color: rgba(255, 255, 255, 0.6); padding: 80px 0 30px; font-size: 0.88rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .f-brand h3 { color: #FFFFFF; font-size: 1.4rem; margin-bottom: 14px; }
+        .f-brand h3 span { color: var(--accent-blue); }
+        .f-brand p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); max-width: 260px; line-height: 1.6; }
+        .f-col h4 { color: #FFFFFF; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; font-weight: 700; }
+        .f-col ul { list-style: none; }
+        .f-col ul li { margin-bottom: 12px; }
+        .f-col ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+        .f-col ul li a:hover { color: var(--accent-blue); }
+        .f-socials { display: flex; gap: 12px; margin-top: 16px; }
+        .f-social-anchor { width: 36px; height: 36px; background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: #FFFFFF; border-radius: 6px; }
+        .f-social-anchor:hover { background-color: var(--accent-blue); }
+        .footer-bottom { padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+        
+        /* WHATSAPP FLOAT */
+        .whatsapp-wrapper { position: fixed; bottom: 40px; right: 40px; z-index: 999; display: flex; align-items: center; }
+        .whatsapp-btn { width: 56px; height: 56px; background-color: #25D366; color: #FFFFFF; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3); animation: pulseRing 2.4s infinite; transition: var(--transition); }
+        .whatsapp-btn svg { width: 26px; height: 26px; fill: currentColor; }
+        .whatsapp-tooltip { position: absolute; right: 70px; background-color: var(--primary-dark); color: #FFFFFF; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; border-radius: 6px; white-space: nowrap; opacity: 0; visibility: hidden; transform: translateX(10px); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .whatsapp-tooltip::after { content: ''; position: absolute; right: -4px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 8px; height: 8px; background-color: var(--primary-dark); }
+        .whatsapp-wrapper:hover .whatsapp-tooltip { opacity: 1; visibility: visible; transform: translateX(0); }
+        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        @media (max-width: 1024px) { .overview-split, .offering-grid, .pricing-grid { grid-template-columns: 1fr; } .inner-process-row { grid-template-columns: 1fr 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { .hamburger { display: block; } .nav-links-wrapper { display: none; position: absolute; top: 100%; left: 0; width: 100%; background-color: #FFFFFF; flex-direction: column; padding: 30px 0; border-bottom: 1px solid var(--border-color); box-shadow: 0 15px 30px rgba(0,0,0,0.05); gap: 20px; } .nav-links-wrapper.mobile-open-panel { display: flex; } .overview-img-box { height: 280px; } .inner-process-row, .footer-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header id="site-nav-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Ecomedge Hub<span>Solution</span></a>
+            <button class="hamburger" id="hamburger-trigger" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
+            <nav>
+                <ul class="nav-links-wrapper" id="nav-links-tray">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="has-dropdown">
+                        <a class="nav-link active-page">Services ▾</a>
+                        <ul class="dropdown-menu-node">
+                            <li><a href="web-development.html" class="dropdown-item-link">Web Development</a></li>
+                            <li><a href="digital-marketing.html" class="dropdown-item-link">Digital Marketing</a></li>
+                            <li><a href="graphics-design.html" class="dropdown-item-link">Graphics Design</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="contact.html" class="btn btn-blue nav-action-btn">Get a Quote</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANNER HERO -->
+    <section class="medium-hero">
+        <div class="container">
+            <p class="breadcrumb-string">Home > Services > <span>Web Development</span></p>
+            <h1>Web Development</h1>
+            <p>Professional websites that attract, convert and grow your business</p>
+        </div>
+    </section>
+
+    <!-- OVERVIEW SECTION -->
+    <section class="section-padding reveal">
+        <div class="container overview-split">
+            <div class="overview-img-box"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=800" alt="Web Sourcing Systems"></div>
+            <div class="overview-text-box">
+                <h2>Websites That Work For Your Business</h2>
+                <p>Ecomedge Hub Solution approaches visual custom platforms from an operational value structure. We combine absolute micro typography parameters with highly clean frontend code architecture patterns.</p>
+                <p>Our structures bypass common template bloat loops to secure competitive loading performance fields and ensure top-tier positioning indices straight from launch operations.</p>
+                <ul class="bullet-stack">
+                    <li>Fast and Mobile Friendly Layouts</li>
+                    <li>SEO Optimized from Day One Frameworks</li>
+                    <li>Built to Convert Visitors to Customers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOXES GRID OFFERED -->
+    <section class="section-padding offering-section reveal">
+        <div class="container">
+            <div class="preview-heading-block" style="text-align: center; margin: 0 auto 50px;">
+                <h2>Web Development Services We Offer</h2>
+            </div>
+            <div class="offering-grid">
+                <div class="offering-box"><h3>Business Website Design</h3><p>Clean professional websites customized specifically to project your brand authority indexes.</p><a href="contact.html" class="enquire-link">Enquire →</a></div>
+                <div class="offering-box"><h3>E-commerce Store Development</h3><p>Sell your products online with ease using secure, robust multi-stage transaction systems.</p><a href="contact.html" class="enquire-link">Enquire →</a></div>
+                <div class="offering-box"><h3>Landing Page Design</h3><p>High converting landing pages optimized precisely to leverage specific acquisition marketing loops.</p><a href="contact.html" class="enquire-link">Enquire →</a></div>
+                <div class="offering-box"><h3>WordPress Development</h3><p>Flexible and easy to manage custom content infrastructures crafted with clear documentation.</p><a href="contact.html" class="enquire-link">Enquire →</a></div>
+                <div class="offering-box"><h3>Website Redesign</h3><p>Transform your outdated website into a highly optimized asset ready for international users.</p><a href="contact.html" class="enquire-link">Enquire →</a></div>
+                <div class="offering-box"><h3>Website Maintenance</h3><p>Keep your web assets fast, continuously secure, patch monitored, and scaled smoothly.</p><a href="contact.html" class="enquire-link">Enquire →</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING INDICATOR SECTION -->
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="preview-heading-block" style="text-align: center; margin: 0 auto 50px;">
+                <h2>Transparent Pricing</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price-tag">₦80,000</div>
+                    <ul>
+                        <li>Business Website Design</li>
+                        <li>Standard Performance Optimization</li>
+                        <li>Complete Sourcing Documentation</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-blue" style="background-color: var(--primary-dark);">Get Started</a>
+                </div>
+                <div class="pricing-card popular-highlight">
+                    <span class="meta-pill" style="margin-bottom: 12px; display:inline-block;">Most Popular</span>
+                    <h3>Standard</h3>
+                    <div class="price-tag">₦150,000</div>
+                    <ul>
+                        <li>E-commerce Store Development</li>
+                        <li>High-Velocity Conversions Setup</li>
+                        <li>Complete Payment Integration Loops</li>
+                        <li>Priority Sourcing Deployment</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-blue">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Premium</h3>
+                    <div class="price-tag">₦300,000</div>
+                    <ul>
+                        <li>Custom Full Development</li>
+                        <li>Advanced Framework Architecture</li>
+                        <li>Continuous Patch Maintenance</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-blue" style="background-color: var(--primary-dark);">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INNER PROCESS MODULE -->
+    <section class="section-padding inner-process reveal">
+        <div class="container">
+            <div class="preview-heading-block" style="text-align: center; margin: 0 auto 50px;">
+                <h2>Our Development Pipeline</h2>
+            </div>
+            <div class="inner-process-row">
+                <div class="process-card"><span class="process-card-num">01</span><h3>Briefing and Discovery</h3><p>Mapping parameters models and detailing targeted scope metrics variables layout.</p></div>
+                <div class="process-card"><span class="process-card-num">02</span><h3>Design Mockup</h3><p>Validating visual frameworks and aligning UI components matching user maps.</p></div>
+                <div class="process-card"><span class="process-card-num">03</span><h3>Development</h3><p>Writing highly clean scripts and locking downstream structural compliance loops.</p></div>
+                <div class="process-card"><span class="process-card-num">04</span><h3>Testing and Launch</h3><p>Analyzing browser performance indicators before final mainframe migration execution.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LARGE SINGLE TESTIMONIAL -->
+    <section class="section-padding reveal" style="background-color: #FFFFFF; border-bottom: 1px solid var(--border-color);">
+        <div class="container" style="max-width: 800px; text-align:center;">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-quote" style="font-size: 1.2rem; line-height: 1.8;">"Our e-commerce portal functions with elite stability. Ecomedge Hub Solution delivered the entire functional application exactly on schedule parameters variables."</p>
+            <h4 style="font-size: 1rem;">Alhaji Musa Alao</h4>
+            <p style="font-size: 0.8rem; color:var(--text-light);">Director, Alao Textiles Nigeria</p>
+        </div>
+    </section>
+
+    <!-- CTA FOOTER INTERACTION -->
+    <section class="section-padding cta-banner reveal">
+        <div class="container cta-inner">
+            <h2>Ready to Build Your Website?</h2>
+            <p>Connect with our engineering desk and request a clear architectural build matrix quotation.</p>
+            <a href="contact.html" class="btn btn-gold">Get Your Website Built</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="f-brand">
+                <h3>Ecomedge Hub<span>Solution</span></h3>
+                <p>We Build. We Market. We Design. High-end modern software systems and digital optimization campaigns.</p>
+            </div>
+            <div class="f-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="web-development.html">Web Development</a></li>
+                    <li><a href="digital-marketing.html">Digital Marketing</a></li>
+                    <li><a href="graphics-design.html">Graphics Design</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h4>Contact Info</h4>
+                <p style="margin-bottom: 8px; color: #FFFFFF;">Ede, Osun State, Nigeria</p>
+                <p style="margin-bottom: 8px;">hello@ecomedgehubsol.com</p>
+                <p>+234 707 363 4507</p>
+                <div class="f-socials">
+                    <a href="#" class="f-social-anchor">LN</a><a href="#" class="f-social-anchor">TW</a><a href="#" class="f-social-anchor">IG</a><a href="#" class="f-social-anchor">FB</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 Ecomedge Hub Solution. All Rights Reserved.</p>
+            <p>Osun Regional Cluster Desk</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FAB -->
+    <div class="whatsapp-wrapper">
+        <div class="whatsapp-tooltip">Chat with us on WhatsApp</div>
+        <button class="whatsapp-btn" onclick="openWhatsAppLink()" aria-label="WhatsApp Operations Portal Connection Link"><svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></button>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const h = document.getElementById('site-nav-header');
+            if (window.scrollY > 40) h.classList.add('scrolled');
+            else h.classList.remove('scrolled');
+        });
+        const hbtn = document.getElementById('hamburger-trigger');
+        const linksTray = document.getElementById('nav-links-tray');
+        hbtn.addEventListener('click', () => {
+            linksTray.classList.toggle('mobile-open-panel');
+            hbtn.classList.toggle('open');
+        });
+        function openWhatsAppLink() {
+            const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+            const redirectHost = isMobile ? "https://api.whatsapp.com/send" : "https://web.whatsapp.com/send";
+            window.open(`${redirectHost}?phone=2347073634507&text=${encodeURIComponent("Hello Ecomedge Hub Solution, I would like to discuss a project with you.")}`, '_blank');
+        }
+        const observerInstance = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.reveal').forEach(el => observerInstance.observe(el));
+        });
+    </script>
+</body>
+</html>
